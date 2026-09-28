@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f4ee"/>
+  <path transform="translate(70 68) scale(.8125)" fill="#17243c" fill-rule="evenodd" d="M10 6H54Q58 6 58 10V24C51 24 51 40 58 40V54Q58 58 54 58H10Q6 58 6 54V10Q6 6 10 6ZM23 18V30H36C41 30 44 28 44 24S41 18 36 18H23ZM23 36V49H37C42 49 45 47 45 42.5S42 36 37 36H23Z"/>
+  <text x="140" y="104" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#17243c">BOTPass</text>
+  <text x="70" y="246" font-family="DejaVu Sans, sans-serif" font-size="65" font-weight="700" letter-spacing="-3" fill="#17243c">Event passes</text>
+  <text x="70" y="324" font-family="DejaVu Sans, sans-serif" font-size="65" font-weight="700" letter-spacing="-3" fill="#17243c">you can verify</text>
+  <text x="70" y="402" font-family="DejaVu Sans, sans-serif" font-size="65" font-weight="700" letter-spacing="-3" fill="#17243c">later.</text>
+  <text x="72" y="478" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#34425b">Create an event. Get a pass. Check the record.</text>
+  <text x="72" y="563" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2856b4">botpass.online</text>
+  <rect x="759" y="74" width="382" height="482" fill="#17243c"/>
+  <circle cx="759" cy="406" r="16" fill="#f6f4ee"/>
+  <circle cx="1141" cy="406" r="16" fill="#f6f4ee"/>
+  <text x="797" y="119" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#fffefa">BOTPass</text>
+  <text x="1012" y="119" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#c3cee1">PASS RECORD</text>
+  <rect x="874" y="208" width="150" height="134" fill="#fffefa"/>
+  <circle cx="874" cy="275" r="12" fill="#17243c"/>
+  <circle cx="1024" cy="275" r="12" fill="#17243c"/>
+  <path d="M964 222v108" stroke="#17243c" stroke-width="4" stroke-dasharray="6 9"/>
+  <path d="m901 273 18 18 30-40" fill="none" stroke="#2856b4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M793 407h314" stroke="#72809a" stroke-width="2" stroke-dasharray="7 9"/>
+  <text x="798" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#c3cee1">EVENT</text>
+  <text x="919" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#c3cee1">WALLET</text>
+  <text x="1037" y="457" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#c3cee1">TIME</text>
+  <text x="798" y="526" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#fffefa">On BOT Chain</text>
+</svg>

@@ -271,14 +271,15 @@ export function createAppController() {
   let lifecycleTimer = null;
   let routeRenderGeneration = 0;
 
-  function setStatus(message, hidden = false) {
+  function setStatus(message, hidden = false, tone = "info") {
     const node = document.querySelector("#transaction-status");
     node.textContent = message;
     node.hidden = hidden;
+    node.dataset.tone = tone;
   }
 
   function showError(error) {
-    setStatus(describeError(error).message);
+    setStatus(describeError(error).message, false, "error");
   }
 
   function updateWallet() {
@@ -288,6 +289,17 @@ export function createAppController() {
       : "Connect wallet";
     document.querySelector("#wallet-address").textContent = wallet.account ?? "";
     button.classList.toggle("connected", Boolean(wallet.account));
+    const manageEmpty = document.querySelector("#manage-empty");
+    manageEmpty.querySelector("h3").textContent = wallet.account ? "No organizer events found" : "Connect your organizer wallet";
+    manageEmpty.querySelector("p").textContent = wallet.account
+      ? "This wallet has not created an event yet."
+      : "Use the wallet that created your events to manage them here.";
+    const passesEmpty = document.querySelector("#passes-empty");
+    passesEmpty.querySelector("h3").textContent = wallet.account ? "No passes found" : "Connect your wallet";
+    passesEmpty.querySelector("p").textContent = wallet.account
+      ? "Get a pass from an available event to see it here."
+      : "Connect the wallet you used to get passes.";
+    document.querySelectorAll(".empty-connect").forEach((node) => { node.hidden = Boolean(wallet.account); });
     if (!wallet.account) setWalletMenu(false);
   }
 
@@ -364,13 +376,13 @@ export function createAppController() {
   }
 
   async function transact(label, send, confirm) {
-    setStatus(`Confirm ${label} in your wallet…`);
+    setStatus(`Confirm ${label} in your wallet…`, false, "pending");
     const transaction = await send();
-    setStatus(`Transaction submitted: ${transaction.hash}. Waiting for confirmation…`);
+    setStatus(`Transaction submitted: ${transaction.hash}. Waiting for confirmation…`, false, "pending");
     const receipt = await transaction.wait(1);
     if (!receipt || receipt.status !== 1) throw new Error(`${label} failed.`);
     await confirm?.();
-    setStatus(`${label} confirmed on BOT Chain.`);
+    setStatus(`${label} confirmed on BOT Chain.`, false, "success");
     return receipt;
   }
 
@@ -514,13 +526,12 @@ export function createAppController() {
     const head = element("div", "detail-head");
     const heading = element("div");
     heading.append(
-      element("p", "eyebrow", formatEventId(event.id)),
       element("h1", "", toPublicEventCopy(event.name)),
       element("p", "lead", toPublicEventCopy(event.description))
     );
     head.append(heading, availabilityIndicator(availability));
     const facts = element("dl", "facts");
-    facts.append(fact("Organizer", shortAddress(event.organizer)), fact("Location", toPublicEventCopy(event.location)), fact("Starts", formatDate(event.startTime)), fact("Ends", formatDate(event.endTime)), fact("Passes issued", event.passCount.toString()));
+    facts.append(fact("Event ID", event.id.toString()), fact("Organizer", shortAddress(event.organizer)), fact("Location", toPublicEventCopy(event.location)), fact("Starts", formatDate(event.startTime)), fact("Ends", formatDate(event.endTime)), fact("Passes issued", event.passCount.toString()));
     const attendeePanel = element("div", "event-action-panel");
     const attendeeCopy = element("div");
     attendeeCopy.append(
@@ -551,7 +562,6 @@ export function createAppController() {
       const organizerPanel = element("div", "organizer-panel");
       const organizerCopy = element("div");
       organizerCopy.append(
-        element("p", "eyebrow", "ORGANIZER CONTROLS"),
         element("h2", "", "Pass availability"),
         element("p", "action-note", "Only this event’s organizer can change this setting.")
       );
@@ -645,6 +655,9 @@ export function createAppController() {
       } else {
         connect().catch(showError);
       }
+    });
+    document.querySelectorAll(".empty-connect").forEach((node) => {
+      node.addEventListener("click", () => connect().catch(showError));
     });
     document.querySelector("#copy-wallet-button").addEventListener("click", async () => {
       try {
