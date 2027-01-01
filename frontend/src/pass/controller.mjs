@@ -584,7 +584,9 @@ export function createAppController() {
     document.querySelectorAll("[data-page]").forEach((node) => { node.hidden = node.dataset.page !== route.name; });
     document.querySelectorAll("[data-link]").forEach((node) => {
       const activeRoute = route.name === "event" ? "home" : route.name;
-      if (node.matches("nav a")) node.toggleAttribute("aria-current", node.dataset.link === activeRoute);
+      if (!node.matches("nav a")) return;
+      if (node.dataset.link === activeRoute) node.setAttribute("aria-current", "page");
+      else node.removeAttribute("aria-current");
     });
     return route;
   }
